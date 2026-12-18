@@ -56,10 +56,14 @@
   // ---------------------------------------------------------------------------
   // Small helpers
 
+  // pdf-lib reads some formats (JPEG) through data.buffer and ignores the view's
+  // offset, so views into a larger buffer (such as Node.js Buffers) are copied.
   function toBytes(data) {
-    if (data instanceof Uint8Array) return data;
-    if (data instanceof ArrayBuffer) return new Uint8Array(data);
-    if (ArrayBuffer.isView(data)) return new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
+    if (ArrayBuffer.isView(data)) {
+      var view = new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
+      return data.byteOffset === 0 && data.byteLength === data.buffer.byteLength ? view : view.slice();
+    }
+    if (data instanceof ArrayBuffer || Object.prototype.toString.call(data) === '[object ArrayBuffer]') return new Uint8Array(data);
     throw ToolboxError('Expected binary data (Uint8Array or ArrayBuffer).', 'BAD_INPUT');
   }
 
@@ -779,7 +783,7 @@
     var saved = await savePdf(doc);
     var useOriginal = saved.length >= original.length;
     return {
-      bytes: useOriginal ? original : saved,
+      bytes: useOriginal ? (ArrayBuffer.isView(data) ? data : original) : saved,
       size: useOriginal ? original.length : saved.length,
       originalSize: original.length,
       imagesTotal: images.length,

@@ -213,6 +213,14 @@ test('imagesToPdf draws rotated photos upright', async () => {
   assert.ok(Math.abs(Number(a)) < 1e-9 && Math.abs(Number(d)) < 1e-9);
 });
 
+test('images and PDFs inside a larger buffer (such as a Node.js Buffer) are read correctly', async () => {
+  const within = (bytes) => { const big = new Uint8Array(bytes.length + 64); big.set(bytes, 32); return big.subarray(32, 32 + bytes.length); };
+  const out = await T.imagesToPdf([{ bytes: within(PHOTO) }], { size: 'fit' });
+  assert.deepEqual(await sizes(out), [[30, 23]]);
+  const merged = await T.merge([{ bytes: within(out) }, { bytes: within(SMALL) }]);
+  assert.equal((await sizes(merged)).length, 2);
+});
+
 test('jpegOrientation reads EXIF, defaults to 1', () => {
   assert.equal(T.jpegOrientation(PHOTO), 1);
   for (const v of [3, 6, 8]) assert.equal(T.jpegOrientation(withOrientation(PHOTO, v)), v);

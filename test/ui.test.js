@@ -9,8 +9,8 @@ let JSDOM;
 let VirtualConsole;
 try { ({ JSDOM, VirtualConsole } = require('jsdom')); } catch (e) { JSDOM = null; }
 const APP = path.join(__dirname, '..');
-const PHOTO = fs.readFileSync(path.join(APP, 'test/fixtures/photo-40x30.jpg'));
-const SMALL = fs.readFileSync(path.join(APP, 'test/fixtures/small-8x6.jpg'));
+const PHOTO = new Uint8Array(fs.readFileSync(path.join(APP, 'test/fixtures/photo-40x30.jpg')));
+const SMALL = new Uint8Array(fs.readFileSync(path.join(APP, 'test/fixtures/small-8x6.jpg')));
 const html = fs.readFileSync(path.join(APP, 'index.html'), 'utf8').replace(/<script[^>]*><\/script>/g, '');
 test('web app: every tool works from start to finish', { skip: !JSDOM && 'run "npm install" first' }, async () => {
 const errors = [];
