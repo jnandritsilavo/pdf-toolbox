@@ -1,0 +1,45 @@
+{
+  "name": "pdf-toolbox",
+  "version": "1.0.0",
+  "description": "Free PDF tools that run entirely in the browser: merge, split, organize, rotate, compress, number, watermark and convert PDF files without uploading them.",
+  "main": "pdf-toolbox.js",
+  "files": [
+    "pdf-toolbox.js",
+    "vendor/pdf-lib.min.js",
+    "vendor/pdf-lib.LICENSE.md"
+  ],
+  "scripts": {
+    "start": "npx --yes http-server -c-1 -p 8080 .",
+    "test": "node --test"
+  },
+  "keywords": [
+    "pdf",
+    "merge pdf",
+    "split pdf",
+    "compress pdf",
+    "rotate pdf",
+    "images to pdf",
+    "pdf to jpg",
+    "page numbers",
+    "watermark",
+    "offline",
+    "privacy",
+    "client-side",
+    "pwa"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jnandritsilavo/pdf-toolbox.git"
+  },
+  "homepage": "https://jnandritsilavo.github.io/pdf-toolbox/",
+  "bugs": {
+    "url": "https://github.com/jnandritsilavo/pdf-toolbox/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}

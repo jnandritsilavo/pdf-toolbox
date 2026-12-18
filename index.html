@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF Toolbox: merge, split, compress and convert PDF files in your browser</title>
+  <meta name="description" content="Free PDF tools that run entirely in your browser: merge, split, reorder, rotate, compress, number, watermark and convert PDF files. No upload, no sign-up, works offline.">
+  <meta name="theme-color" content="#c2410c">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/pdf-lib.min.js" defer></script>
+  <script src="pdf-toolbox.js" defer></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#/" aria-label="PDF Toolbox, all tools">
+        <img src="icon.svg" alt="" width="32" height="32">
+        <span>PDF Toolbox</span>
+      </a>
+      <p class="privacy" title="Everything is processed by your browser. Nothing is uploaded.">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4" y="10" width="16" height="11" rx="2"/></svg>
+        Your files never leave your device
+      </p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <section id="home" aria-labelledby="home-title">
+      <div class="hero">
+        <h1 id="home-title">Every PDF tool you need, right in your browser</h1>
+        <p>Merge, split, compress, rotate and convert PDF files for free. No upload, no account, no watermark,
+          and it keeps working offline.</p>
+      </div>
+      <div id="carry" class="carry" hidden></div>
+      <ul id="tool-grid" class="tool-grid"></ul>
+    </section>
+
+    <section id="tool" aria-labelledby="tool-title" hidden>
+      <a class="back" href="#/">&larr; All tools</a>
+      <div class="tool-head">
+        <span id="tool-icon" class="tool-icon" aria-hidden="true"></span>
+        <div>
+          <h1 id="tool-title"></h1>
+          <p id="tool-desc"></p>
+        </div>
+      </div>
+
+      <div id="drop" class="drop" tabindex="0" role="button" aria-describedby="drop-hint">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+        <strong id="drop-label">Choose files</strong>
+        <span id="drop-hint">or drop them here. You can also paste (Ctrl+V).</span>
+        <input id="file-input" type="file" hidden>
+      </div>
+
+      <div id="workspace" class="workspace"></div>
+
+      <form id="options" class="options" hidden></form>
+
+      <div class="actions">
+        <button id="run" type="button" class="primary" disabled>Process</button>
+        <button id="clear" type="button" class="ghost" hidden>Start over</button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <section id="results" class="results" hidden aria-labelledby="results-title">
+        <h2 id="results-title">Your files are ready</h2>
+        <p id="results-summary" class="summary"></p>
+        <ul id="result-list" class="result-list"></ul>
+        <div id="result-actions" class="result-actions"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>PDF Toolbox is free and open source (MIT). Files are processed on your device with
+        <a href="https://github.com/Hopding/pdf-lib">pdf-lib</a> and <a href="https://github.com/mozilla/pdf.js">PDF.js</a>.
+        <a id="source-link" href="https://github.com/jnandritsilavo/pdf-toolbox">Source code</a></p>
+    </div>
+  </footer>
+
+  <noscript><p class="wrap noscript">PDF Toolbox needs JavaScript to work.</p></noscript>
+</body>
+</html>
